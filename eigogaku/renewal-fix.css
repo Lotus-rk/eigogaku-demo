@@ -1,0 +1,15 @@
+/* 本番で見つかった表示上の問題の修正。config/site.yaml の fixes: true のときだけ読み込まれる。 */
+
+/* トップ（PC幅）：HPB は Notifications 欄を position:absolute で右に置いていたため、
+   ページの高さが Focused Event 欄の分しか確保されず、Notifications の下が切れていた。
+   2つの欄を通常の横並びにして、高い方に合わせてページが伸びるようにする。 */
+@media not screen, screen and (min-width: 569px) {
+  #content.page-toppage {
+    display: flex;
+    align-items: flex-start;
+  }
+  #content.page-toppage .sp-wp-post-list#sp-wp-post-list-2 {
+    position: relative;
+    margin-left: auto;  /* 右端に寄せる（space-between だと clearfix の ::after まで数えてずれる） */
+  }
+}
