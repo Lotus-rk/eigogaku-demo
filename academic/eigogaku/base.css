@@ -1,0 +1,98 @@
+/* 試作の型（academic・photo）で共通の土台。色と書体は各型の theme.css が決める。
+   本文（.prose）は HPB から引き継いだ HTML のままなので、その書き方（class="paragraph"、
+   style="color : #002cc4;" など）をここでまとめて整える。 */
+
+/* HPB の本文は rem で文字の大きさを書いているので、基準も HPB と同じ 10px にする */
+html { font-size: 62.5%; -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-size: 1.6rem; line-height: 1.9; background: var(--paper); color: var(--ink);
+       font-family: var(--sans); font-feature-settings: "palt" 0; }
+img { max-width: 100%; height: auto; }
+a { color: var(--link); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.wrap { width: 100%; max-width: 112rem; margin: 0 auto;
+        padding-left: max(2rem, env(safe-area-inset-left, 0px)); padding-right: max(2rem, env(safe-area-inset-right, 0px)); }
+.skip { position: absolute; left: -999rem; top: 1rem; z-index: 100; padding: 0.8rem 1.6rem; background: var(--paper); }
+.skip:focus { left: 1rem; }
+
+/* メニュー：PC では横並び＋下の階層はマウスで開く。スマホでは「メニュー」ボタンの中に全部並べる */
+.menu-desktop { display: flex; flex-wrap: wrap; gap: 0 0.4rem; margin: 0; padding: 0; list-style: none; }
+.menu-desktop > li { position: relative; }
+.menu-desktop > li > a { display: block; padding: 1rem 1.2rem; text-decoration: none; white-space: nowrap; }
+.menu-desktop ul { position: absolute; left: 0; top: 100%; z-index: 20; min-width: 20rem; margin: 0; padding: 0.6rem 0;
+                   list-style: none; display: none; }
+.menu-desktop li:hover > ul, .menu-desktop li:focus-within > ul { display: block; }
+.menu-desktop ul a { display: block; padding: 0.7rem 1.6rem; text-decoration: none; white-space: nowrap; }
+.menu-mobile { display: none; }
+.menu-mobile summary { cursor: pointer; list-style: none; padding: 0.8rem 1.2rem; }
+.menu-mobile summary::-webkit-details-marker { display: none; }
+.menu-mobile ul { list-style: none; margin: 0; padding: 0; }
+.menu-mobile .menu-list { position: absolute; left: 0; right: 0; top: 100%; z-index: 30; padding: 1rem 2rem 2rem; }
+.menu-mobile .menu-list > li > a { display: block; padding: 1rem 0 0.4rem; font-weight: 700; text-decoration: none; }
+.menu-mobile .menu-list ul a { display: block; padding: 0.4rem 0 0.4rem 1.6rem; text-decoration: none; }
+@media (max-width: 860px) {
+  .menu-desktop { display: none; }
+  .menu-mobile { display: block; }
+}
+
+/* パンくず */
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 0.2rem 0; margin: 0; padding: 0; list-style: none; font-size: 1.3rem; }
+.crumbs li + li::before { content: "›"; margin: 0 0.8rem; opacity: 0.6; }
+
+/* 日付つきの記事一覧 */
+.entries { margin: 0; padding: 0; list-style: none; }
+.entries a { display: grid; grid-template-columns: 9.6rem 7.2rem minmax(0, 1fr); align-items: baseline; gap: 0 1.2rem;
+             padding: 1.4rem 0.4rem; text-decoration: none; color: inherit; }
+.entries time { font-variant-numeric: tabular-nums; font-size: 1.4rem; color: var(--muted); }
+.entries .tag, .meta .tag { justify-self: start; font-size: 1.15rem; line-height: 1; padding: 0.4rem 0.7rem; border-radius: 2px; white-space: nowrap; }
+.entries .entry-title { min-width: 0; }
+@media (max-width: 560px) {
+  .entries a { grid-template-columns: auto 1fr; }
+  .entries .entry-title { grid-column: 1 / -1; margin-top: 0.4rem; }
+}
+
+/* 記事 */
+.entry-head h1 { margin: 0.4rem 0 2.4rem; text-wrap: balance; }
+.meta { display: flex; align-items: center; gap: 1.2rem; margin: 0; font-size: 1.4rem; color: var(--muted); }
+.meta time { font-variant-numeric: tabular-nums; }
+.entry-foot { margin-top: 4.8rem; padding-top: 2rem; border-top: 1px solid var(--rule); font-size: 1.4rem; }
+
+/* 談話会の記事（新しい書式） */
+.talk { margin: 0 0 2.4rem; display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.talk > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.6rem; padding: 1.2rem 0; border-bottom: 1px solid var(--rule); }
+.talk dt { color: var(--muted); font-size: 1.4rem; }
+.talk dd { margin: 0; text-wrap: pretty; }
+.entries .entry-title, .entry-head h1 { text-wrap: pretty; }
+
+/* フッターのサイトマップ：広い画面では5つの区分を1列に並べる */
+@media (min-width: 1000px) { .footer-map { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; } }
+.files { display: flex; flex-wrap: wrap; gap: 1rem; }
+.file { display: inline-block; padding: 0.8rem 2rem; border: 1px solid var(--accent); border-radius: 2px;
+        color: var(--accent); font-weight: 700; text-decoration: none; }
+.file:hover { background: var(--accent); color: var(--paper); }
+
+/* HPB から引き継いだ本文 */
+.prose { overflow-wrap: anywhere; }
+.prose p { margin: 0 0 1em; }
+.prose h1, .prose h2, .prose h3 { line-height: 1.5; margin: 2em 0 0.8em; }
+.prose h1 { font-size: 2.2rem; }
+.prose h2 { font-size: 2rem; }
+.prose h3 { font-size: 1.8rem; }
+.prose hr { border: 0; border-top: 1px solid var(--rule); margin: 3.2rem 0; }
+.prose b.character, .prose span.character[style] { font-weight: 700; }
+.prose [style*="#002cc4"], .prose [style*="#1e2cc4"] { color: var(--link) !important; }
+.prose .indent { padding-left: 1em; }
+.prose .sp-image { display: block; margin: 0 0 2.4rem; border-radius: 3px; }
+.prose a[style*="display: block"] { margin: 0; }
+.prose article { margin: 0; }
+.prose .sp-table { width: 100%; border-collapse: collapse; margin: 0 0 3.2rem; font-size: 1.5rem; line-height: 1.7; }
+.prose .sp-table th, .prose .sp-table td { padding: 1rem 1.2rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.prose .sp-table td p { margin: 0 0 0.4em; }
+.prose .sp-table .row-title { background: var(--accent-soft); font-weight: 700; }
+/* 表は狭い画面では横に送れるようにする（ページ全体は横に動かない） */
+@media (max-width: 720px) {
+  .prose .sp-table { display: block; overflow-x: auto; }
+}
