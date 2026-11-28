@@ -52,6 +52,15 @@ ol li:last-child { border-bottom: 1px solid var(--rule); }
 ol li::before { content: counter(s); color: var(--accent); font-weight: 700; font-size: 1.1em; }
 ol li a { color: var(--accent); font-weight: 700; }
 ol li p { margin: 2px 0 0; grid-column: 2; color: var(--muted); font-size: 0.92em; }
+.versions { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 640px) { .versions { grid-template-columns: minmax(0, 1fr); } }
+.versions a { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 18px; border: 1px solid var(--rule);
+              border-top: 3px solid var(--accent); color: var(--ink); text-decoration: none; }
+.versions a:hover { background: color-mix(in srgb, var(--accent) 6%, var(--paper)); }
+.v-kicker { font-size: 0.8em; letter-spacing: 0.08em; color: var(--muted); }
+.v-name { font-weight: 700; font-size: 1.1em; color: var(--accent); }
+.v-name::after { content: " →"; }
+.v-note { font-size: 0.88em; color: var(--muted); }
 .notes { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; font-size: 0.9em; color: var(--muted); }
 footer { font-size: 0.82em; color: var(--muted); }
 </style>
@@ -63,12 +72,19 @@ footer { font-size: 0.82em; color: var(--muted); }
     <h1>新しいHPのデモ（試作版）</h1>
   </header>
 
-  <p class="lead">ホームページビルダーを使わずに、記事ごとの小さなデータファイルから作り直した研究室HPの試作です。<strong>本番のサイトではありません。</strong>中身は2026年10月27日時点の本番と同じで、練習用の記事を2つ足してあります。どのページにも、下に「デモ」の帯が出ます。</p>
-
-  <a class="open" href="eigogaku/index.html">デモのサイトを開く</a>
+  <p class="lead">ホームページビルダーを使わずに、記事ごとの小さなデータファイルから作り直した研究室HPの試作です。<strong>本番のサイトではありません。</strong>同じ記事データから、見た目の違う3つの版を作りました。中身は2026年10月27日時点の本番と同じで、練習用の記事を2つ足してあります。どのページにも、下に「デモ」の帯が出ます。</p>
 
   <section>
-    <h2>見ていただきたいところ</h2>
+    <h2>3つの版</h2>
+    <ul class="versions">
+      <li><a href="eigogaku/index.html"><span class="v-kicker">今のデザイン</span><span class="v-name">本番と同じ見た目</span><span class="v-note">今の本番と同じ見た目を、新しい仕組みで作ったもの。切り替えの1回目はこの形で公開します。</span></a></li>
+      <li><a href="academic/eigogaku/index.html"><span class="v-kicker">デザイン案 1</span><span class="v-name">学術系</span><span class="v-note">白地に筑波パープル、見出しは明朝。お知らせと最新の談話会をトップに並べます。</span></a></li>
+      <li><a href="photo/eigogaku/index.html"><span class="v-kicker">デザイン案 2</span><span class="v-name">写真を活かす</span><span class="v-note">キャンパスや本の写真を大きく使い、その上に題名を重ねます。</span></a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>見ていただきたいところ（今のデザイン）</h2>
     <ol>
       <li><a href="eigogaku/index.html">トップページ</a><p>練習用の記事が、Focused Event 欄と Notifications 欄に自動で並びます。</p></li>
       <li><a href="eigogaku/posts/news81.html">談話会の練習記事（第380回）</a><p>日時・発表者・題目を1回入力しただけで、この記事と案内PDF、メールの文面ができます。</p></li>
@@ -80,7 +96,8 @@ footer { font-size: 0.82em; color: var(--muted); }
   <ul class="notes">
     <li>【テスト】の付いた記事は練習用の架空の記事です。</li>
     <li>以前の記事に付いている PDF を開くと、本番のサイトにある同じファイルが開きます。</li>
-    <li>見た目は今の本番と同じにしてあります。表示の不具合を直した版は、本番に切り替えたあと2回目の公開で出す予定です。</li>
+    <li>「今のデザイン」は見た目も今の本番と同じにしてあります。表示の不具合を直した版は、本番に切り替えたあと2回目の公開で出す予定です。</li>
+    <li>2つのデザイン案は、記事のデータはそのままで、見た目の型だけを差し替えたものです。どちらにするか、または今のままにするかは、切り替えのあとでも選べます。</li>
   </ul>
 
   <footer>HP係　近藤 蓮太</footer>
