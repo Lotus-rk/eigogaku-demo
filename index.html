@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>英語学研究室HP デモ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho&display=swap">
+<style>
+/* 入口の案内：見出し → 開くボタン → 見どころ4つ（実際に見る順）→ 注意書き */
+:root {
+  --paper: #ffffff;
+  --ink: #221c28;
+  --muted: #5f566a;
+  --rule: #ddd5e5;
+  --accent: #582a82;
+  --on-accent: #ffffff;
+  --sans: "BIZ UDPGothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  --serif: "BIZ UDPMincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #18141c; --ink: #ece6f2; --muted: #b3a9bf; --rule: #3d3447;
+    --accent: #cfaef0; --on-accent: #1d1424; color-scheme: dark;
+  }
+}
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.7; }
+.wrap {
+  max-width: 720px; margin: 0 auto;
+  padding-block: 40px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px;
+}
+header { display: flex; flex-direction: column; gap: 6px; border-bottom: 2px solid var(--accent); padding-bottom: 14px; }
+.org { margin: 0; font-size: 0.8em; letter-spacing: 0.08em; color: var(--muted); }
+h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 2em; line-height: 1.3; color: var(--accent); text-wrap: balance; }
+.lead { margin: 0; }
+.open {
+  align-self: flex-start; display: inline-block; padding: 12px 22px; border-radius: 4px;
+  background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none;
+}
+.open:hover { text-decoration: underline; }
+.open:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h2 { margin: 0 0 10px; font-size: 1.05em; }
+ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; }
+ol li { counter-increment: s; display: grid; grid-template-columns: 2em minmax(0, 1fr); gap: 0 8px;
+        padding: 12px 0; border-top: 1px solid var(--rule); }
+ol li:last-child { border-bottom: 1px solid var(--rule); }
+ol li::before { content: counter(s); color: var(--accent); font-weight: 700; font-size: 1.1em; }
+ol li a { color: var(--accent); font-weight: 700; }
+ol li p { margin: 2px 0 0; grid-column: 2; color: var(--muted); font-size: 0.92em; }
+.notes { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; font-size: 0.9em; color: var(--muted); }
+footer { font-size: 0.82em; color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="org">筑波大学 英語学研究室 ホームページ</p>
+    <h1>新しいHPのデモ（試作版）</h1>
+  </header>
+
+  <p class="lead">ホームページビルダーを使わずに、記事ごとの小さなデータファイルから作り直した研究室HPの試作です。<strong>本番のサイトではありません。</strong>中身は2026年10月27日時点の本番と同じで、練習用の記事を2つ足してあります。どのページにも、下に「デモ」の帯が出ます。</p>
+
+  <a class="open" href="eigogaku/index.html">デモのサイトを開く</a>
+
+  <section>
+    <h2>見ていただきたいところ</h2>
+    <ol>
+      <li><a href="eigogaku/index.html">トップページ</a><p>練習用の記事が、Focused Event 欄と Notifications 欄に自動で並びます。</p></li>
+      <li><a href="eigogaku/posts/news81.html">談話会の練習記事（第380回）</a><p>日時・発表者・題目を1回入力しただけで、この記事と案内PDF、メールの文面ができます。</p></li>
+      <li><a href="eigogaku/img/danwakai380.pdf">自動で作った案内PDF</a><p>これまで Word で作っていた案内と同じ体裁です。回数・日時・題目は記事と同じ値から作られます。</p></li>
+      <li><a href="eigogaku/posts/news82.html">大会のお知らせの練習記事</a><p>記事は1つだけですが、トップの Focused Event 欄にも出ます。同じ記事を2回書く必要はありません。</p></li>
+    </ol>
+  </section>
+
+  <ul class="notes">
+    <li>【テスト】の付いた記事は練習用の架空の記事です。</li>
+    <li>以前の記事に付いている PDF を開くと、本番のサイトにある同じファイルが開きます。</li>
+    <li>見た目は今の本番と同じにしてあります。表示の不具合を直した版は、本番に切り替えたあと2回目の公開で出す予定です。</li>
+  </ul>
+
+  <footer>HP係　近藤 蓮太</footer>
+</main>
+</body>
+</html>
